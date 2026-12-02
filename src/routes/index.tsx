@@ -1,23 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Sparkles, Thermometer, Wind, Droplets, Layers, MapPin } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PageHeading } from '@/components/ecosyr/shell';
+import { MapView } from '@/components/ecosyr/map';
+import { useEcosyr, pageHead } from '@/lib/ecosyr/context';
+import { modules } from '@/lib/ecosyr/modules';
+import { useWeather } from '@/lib/ecosyr/weather';
+import landscape from '@/assets/landscape.asset.json';
+export const Route = createFileRoute('/')({head:()=>({meta:[...pageHead('Discover. Analyze. Protect.','ECOSYR AI connects farming, water, the Aral Sea and environmental intelligence for Kyzylorda.').meta,{property:'og:image',content:landscape.url},{name:'twitter:image',content:landscape.url}]}),component:Index});
+function Index(){const {tr}=useEcosyr();const weather=useWeather();const [question,setQuestion]=useState('');return <>
+ <PageHeading title={tr('Өңірдің болашағы — сіздің қолыңызда','Будущее региона — в ваших руках','A better future starts with insight')} description={tr('Қызылордаға арналған экологиялық және аграрлық интеллект.','Экологический и аграрный интеллект для Кызылорды.','Environmental and agricultural intelligence for Kyzylorda.')}/>
+ <section className="hero"><img className="hero-img" src={landscape.url} alt="Aerial illustration of the Syr Darya and agricultural fields"/><div className="hero-content"><div className="eyebrow"><Sparkles size={12}/>{tr('ТАБИҒАТ ПЕН ТЕХНОЛОГИЯ ТОҒЫСЫ','НА ПЕРЕСЕЧЕНИИ ПРИРОДЫ И ТЕХНОЛОГИЙ','WHERE NATURE MEETS INTELLIGENCE')}</div><h2>ECOSYR AI<br/>{tr('Зертте. Талда.','Исследуй. Анализируй.','Discover. Analyze.')}<br/><span>{tr('Қорға.','Защищай.','Protect.')}</span></h2><p>{tr('Жасанды интеллектпен егіншілікті дамыту, суды үнемдеу және туған өлкенің табиғатын қорғау.','Развивайте сельское хозяйство, берегите воду и защищайте природу родного края с искусственным интеллектом.','Harness AI to cultivate smarter, conserve water, and protect the environment we call home.')}</p><div className="hero-actions"><Button asChild size="sm"><Link to="/water">{tr('Платформаны зерттеу','Исследовать платформу','Explore platform')}<ArrowUpRight/></Link></Button><Button asChild variant="outline" size="sm"><Link to="/assistant"><Sparkles/>{tr('SYR AI қолданып көру','Попробовать SYR AI','Try SYR AI')}</Link></Button></div></div><div className="hero-caption"><MapPin size={10} className="inline mr-1"/>Syr Darya · {tr('AI иллюстрациясы','AI-иллюстрация','AI-generated landscape')}</div></section>
+ <div className="metric-grid">{[{icon:Thermometer,label:tr('Қызылорда ауа райы','Погода в Кызылорде','Kyzylorda weather'),value:weather.data?weather.data.current.temperature_2m:'—',unit:'°C'},{icon:Wind,label:tr('Жел жылдамдығы','Скорость ветра','Wind speed'),value:weather.data?weather.data.current.wind_speed_10m:'—',unit:tr('км/сағ','км/ч','km/h')},{icon:Droplets,label:tr('Ауа ылғалдылығы','Влажность воздуха','Relative humidity'),value:weather.data?weather.data.current.relative_humidity_2m:'—',unit:'%'},{icon:Layers,label:tr('Бір экожүйе','Одна экосистема','One connected ecosystem'),value:'8',unit:tr('AI модуль','AI модулей','AI modules')}].map((m,i)=><div className="metric" key={m.label}><div className="metric-top"><span>{m.label}</span><m.icon/></div><div className="metric-value">{m.value}<small>{m.unit}</small></div><div className="metric-source">{i===3?tr('ECOSYR AI · InnoFest 2026','ECOSYR AI · InnoFest 2026','ECOSYR AI · InnoFest 2026'):weather.data?`Open-Meteo · ${weather.data.current.time.replace('T',' ')}`:tr('Дерек қолжетімсіз','Данные недоступны','Data unavailable')}</div></div>)}</div>
+ <section><div className="section-heading"><div><h2>{tr('Сегіз модуль. Бір ақылды экожүйе.','Восемь модулей. Одна умная экосистема.','Eight modules. One intelligent ecosystem.')}</h2><p>{tr('Өңіріміздің тұрақты дамуына арналған құралдар.','Инструменты для устойчивого развития нашего региона.','Purpose-built tools for a more sustainable region.')}</p></div><span className="tiny-label">{tr('AI ҚУАТТАНДЫРАДЫ','НА ОСНОВЕ AI','POWERED BY AI')} <Sparkles size={12} className="inline ml-1 text-primary"/></span></div><div className="module-grid">{modules.map((m,i)=><Link to={m.path} className="module-card" key={m.path}><div className="module-card-top"><div className={`module-icon tone-${m.tone}`}><m.icon strokeWidth={1.6}/></div><span className="module-number">0{i+1}</span></div><h3>{m.name}</h3><p>{tr(...m.description)}</p><div className="module-open">{tr('Модульді ашу','Открыть модуль','Open module')}<ArrowUpRight/></div></Link>)}</div></section>
+ <div className="lower-grid"><section><div className="section-heading"><h2>{tr('Өңірге көзқарас','Взгляд на регион','Your region, at a glance')}</h2><Link to="/aral" className="tiny-label">{tr('Картаны ашу','Открыть карту','Explore map')} <ArrowUpRight className="inline" size={12}/></Link></div><MapView/></section><section><div className="section-heading"><h2>{tr('SYR AI-мен сөйлесіңіз','Поговорите с SYR AI','A little guidance goes a long way')}</h2><Sparkles size={17} className="text-primary"/></div><div className="assistant-teaser"><div className="flex items-center gap-3"><div className="module-icon tone-green"><Sparkles/></div><div><h3 className="font-semibold">SYR AI</h3><span className="tiny-label">{tr('Сіздің өңірлік көмекшіңіз','Ваш региональный помощник','Your regional intelligence companion')}</span></div></div><p>{tr('Су, егіншілік немесе Арал теңізі туралы сұрағыңыз бар ма? Бірге зерттейік.','Есть вопрос о воде, сельском хозяйстве или Аральском море? Давайте разберёмся вместе.','A question about your crops, water, or the Aral Sea? Let’s explore it together.')}</p><div className="prompt-input"><input aria-label="Ask SYR AI" value={question} onChange={e=>setQuestion(e.target.value)} placeholder={tr('Сұрағыңызды жазыңыз...','Напишите ваш вопрос...','Ask a question...')}/><Button asChild size="icon"><Link to="/assistant" search={{q:question}} aria-label="Send question"><ArrowRight/></Link></Button></div></div></section></div>
+ </>;}

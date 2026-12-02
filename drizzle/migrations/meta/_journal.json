@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796209795463,
+      "tag": "0000_ecosyr_profiles_and_private_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796210045881,
+      "tag": "0001_private_image_storage",
+      "breakpoints": true
+    }
+  ]
+}
