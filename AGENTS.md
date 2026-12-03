@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All UI copy goes through `tr(kk, ru, en)` from `src/lib/ecosyr/context.tsx`; Kazakh is the default language.
+- AI calls run only in `src/lib/ecosyr/ai.functions.ts` behind `requireSupabaseAuth`, using the Gateway SDK (streamed Responses) — keeps keys server-side and answers tied to the user.
+- Private user data lives in `workspace_records` (owner-only RLS); community reports become public only when `approved` — moderation gate.
+- Admin rights come only from `user_roles` via a server/RLS check, never from profiles or client state.
+- Water and scenario formulas live in `src/lib/ecosyr/calculations.ts` with tests in `src/test/` — they are labeled estimates.
