@@ -15,6 +15,13 @@
       "when": 1796210045881,
       "tag": "0001_private_image_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796381353018,
+      "tag": "0002_smart_city_reports",
+      "breakpoints": true
     }
   ]
 }

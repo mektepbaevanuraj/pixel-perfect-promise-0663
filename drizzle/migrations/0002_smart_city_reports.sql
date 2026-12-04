@@ -1,0 +1,4 @@
+ALTER TABLE public.community_reports ADD COLUMN IF NOT EXISTS lat double precision, ADD COLUMN IF NOT EXISTS lng double precision, ADD COLUMN IF NOT EXISTS address text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS urgency text NOT NULL DEFAULT 'medium', ADD COLUMN IF NOT EXISTS ai jsonb NOT NULL DEFAULT '{}'::jsonb, ADD COLUMN IF NOT EXISTS demo boolean NOT NULL DEFAULT false;
+ALTER TABLE public.community_reports ALTER COLUMN user_id DROP NOT NULL;
+GRANT SELECT ON public.community_reports TO anon;
+CREATE POLICY "Anyone can view demo reports" ON public.community_reports FOR SELECT TO anon, authenticated USING (demo = true);

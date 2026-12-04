@@ -16,38 +16,56 @@ export type Database = {
     Tables: {
       community_reports: {
         Row: {
+          address: string
+          ai: NonNullable<Json>
           approved: boolean
           category: string
           created_at: string
+          demo: boolean
           description: string
           district: string
           id: string
+          lat: number | null
+          lng: number | null
           status: string
           title: string
-          user_id: string
+          urgency: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
+          address?: string
+          ai?: NonNullable<Json>
           approved?: boolean
           category: string
           created_at?: string
+          demo?: boolean
           description: string
           district: string
           id?: string
+          lat?: number | null
+          lng?: number | null
           status?: string
           title: string
-          user_id: string
+          urgency?: string
+          user_id?: string | null
         }
         Update: {
+          address?: string
+          ai?: NonNullable<Json>
           approved?: boolean
           category?: string
           created_at?: string
+          demo?: boolean
           description?: string
           district?: string
           id?: string
+          lat?: number | null
+          lng?: number | null
           status?: string
           title?: string
-          user_id?: string
+          urgency?: string
+          user_id?: string | null
         }
         Relationships: [
           {
