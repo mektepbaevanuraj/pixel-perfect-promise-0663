@@ -35,3 +35,6 @@ use the editor.
 - Private user data lives in `workspace_records` (owner-only RLS); community reports become public only when `approved` — moderation gate.
 - Admin rights come only from `user_roles` via a server/RLS check, never from profiles or client state.
 - Water and scenario formulas live in `src/lib/ecosyr/calculations.ts` with tests in `src/test/` — they are labeled estimates.
+- Agent tools (weather, geocoding, calculators) live in `src/lib/ecosyr/tools.server.ts`; the tool loop in `agent.server.ts` — one place to add tools.
+- Demo Mode calls unauthenticated server fns with in-memory per-IP rate limits; demo reports save via admin client with `demo=true` — judges can use it without accounts.
+- Satellite (Esri World Imagery) is the default base map — the user asked to keep it as the primary style.

@@ -18,8 +18,6 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EnvironmentRouteImport } from './routes/environment'
-import { Route as FutureRouteImport } from './routes/future'
-import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as WaterRouteImport } from './routes/water'
 
@@ -68,16 +66,6 @@ const EnvironmentRoute = EnvironmentRouteImport.update({
   path: '/environment',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FutureRoute = FutureRouteImport.update({
-  id: '/future',
-  path: '/future',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReportsRoute = ReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -99,8 +87,6 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/dashboard': typeof DashboardRoute
   '/environment': typeof EnvironmentRoute
-  '/future': typeof FutureRoute
-  '/reports': typeof ReportsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/water': typeof WaterRoute
 }
@@ -114,8 +100,6 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/dashboard': typeof DashboardRoute
   '/environment': typeof EnvironmentRoute
-  '/future': typeof FutureRoute
-  '/reports': typeof ReportsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/water': typeof WaterRoute
 }
@@ -130,8 +114,6 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/dashboard': typeof DashboardRoute
   '/environment': typeof EnvironmentRoute
-  '/future': typeof FutureRoute
-  '/reports': typeof ReportsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/water': typeof WaterRoute
 }
@@ -147,8 +129,6 @@ export interface FileRouteTypes {
     | '/community'
     | '/dashboard'
     | '/environment'
-    | '/future'
-    | '/reports'
     | '/reset-password'
     | '/water'
   fileRoutesByTo: FileRoutesByTo
@@ -162,8 +142,6 @@ export interface FileRouteTypes {
     | '/community'
     | '/dashboard'
     | '/environment'
-    | '/future'
-    | '/reports'
     | '/reset-password'
     | '/water'
   id:
@@ -177,8 +155,6 @@ export interface FileRouteTypes {
     | '/community'
     | '/dashboard'
     | '/environment'
-    | '/future'
-    | '/reports'
     | '/reset-password'
     | '/water'
   fileRoutesById: FileRoutesById
@@ -193,8 +169,6 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   DashboardRoute: typeof DashboardRoute
   EnvironmentRoute: typeof EnvironmentRoute
-  FutureRoute: typeof FutureRoute
-  ReportsRoute: typeof ReportsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   WaterRoute: typeof WaterRoute
 }
@@ -264,20 +238,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnvironmentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/future': {
-      id: '/future'
-      path: '/future'
-      fullPath: '/future'
-      preLoaderRoute: typeof FutureRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reports': {
-      id: '/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -305,8 +265,6 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   DashboardRoute: DashboardRoute,
   EnvironmentRoute: EnvironmentRoute,
-  FutureRoute: FutureRoute,
-  ReportsRoute: ReportsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   WaterRoute: WaterRoute,
 }
